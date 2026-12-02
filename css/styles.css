@@ -1,0 +1,271 @@
+/* ============================================================
+   1. VARIABLES — cambiá estos colores y todo el sitio cambia
+   ============================================================ */
+:root {
+  --color-primario: #2563eb;
+  --color-primario-oscuro: #1d4ed8;
+  --color-texto: #1f2937;
+  --color-fondo: #ffffff;
+  --color-fondo-suave: #f3f4f6;
+  --color-borde: #e5e7eb;
+
+  --fuente-titulos: system-ui, "Segoe UI", sans-serif;
+  --fuente-texto: system-ui, "Segoe UI", sans-serif;
+
+  --espacio-xs: 0.5rem;
+  --espacio-s: 1rem;
+  --espacio-m: 1.5rem;
+  --espacio-l: 2.5rem;
+  --espacio-xl: 4rem;
+
+  --ancho-max: 1100px;
+  --radio: 10px;
+}
+
+/* ============================================================
+   2. RESET BÁSICO
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   3. LAYOUT GENERAL
+   ============================================================ */
+.site-header,
+.hero,
+.section,
+.site-footer {
+  padding-inline: var(--espacio-s);
+}
+
+.site-header > *,
+.hero > *,
+.section > *,
+.site-footer > * {
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+}
+
+/* ============================================================
+   4. HEADER / NAV (Día 4: Flexbox)
+   ============================================================ */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+  padding-block: var(--espacio-s);
+  border-bottom: 1px solid var(--color-borde);
+  position: sticky;
+  top: 0;
+  background: var(--color-fondo);
+  z-index: 10;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-primario);
+}
+
+.site-nav ul {
+  display: flex;
+  gap: var(--espacio-m);
+}
+
+.site-nav a:hover {
+  color: var(--color-primario);
+}
+
+.menu-toggle {
+  display: none; /* Se activa en mobile (Día 18) */
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+.hero {
+  text-align: center;
+  padding-block: var(--espacio-xl);
+  background: var(--color-fondo-suave);
+}
+
+.hero h1 {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.15;
+  margin-bottom: var(--espacio-s);
+}
+
+.hero p {
+  max-width: 55ch;
+  margin: 0 auto var(--espacio-m);
+  color: #4b5563;
+}
+
+/* ============================================================
+   6. BOTONES
+   ============================================================ */
+.btn {
+  display: inline-block;
+  background: var(--color-primario);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radio);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--color-primario-oscuro);
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   7. SECCIONES Y TARJETAS (Día 5: Grid)
+   ============================================================ */
+.section {
+  padding-block: var(--espacio-xl);
+}
+
+.section h2 {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: var(--espacio-m);
+}
+
+.cards {
+  display: grid;
+  gap: var(--espacio-m);
+  /* En mobile: 1 columna. En pantallas grandes: 3. */
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: var(--espacio-m);
+  background: var(--color-fondo);
+}
+
+.card h3 {
+  margin-bottom: var(--espacio-xs);
+}
+
+/* ============================================================
+   8. FORMULARIO (Día 10)
+   ============================================================ */
+.contact-form {
+  display: grid;
+  gap: var(--espacio-xs);
+  max-width: 480px;
+}
+
+.contact-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  font: inherit;
+  margin-bottom: var(--espacio-xs);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--color-primario);
+  border-color: transparent;
+}
+
+/* ============================================================
+   9. FOOTER
+   ============================================================ */
+.site-footer {
+  padding-block: var(--espacio-m);
+  border-top: 1px solid var(--color-borde);
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   10. MOBILE (Día 6 y 18)
+   ============================================================ */
+@media (max-width: 640px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  /* El menú queda oculto hasta que el JS lo abra */
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-fondo);
+    border-bottom: 1px solid var(--color-borde);
+    padding: var(--espacio-s);
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+  }
+}
